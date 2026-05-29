@@ -1,0 +1,40 @@
+@use 'theme' as *;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: $font-body;
+  color: $color-ink;
+  background: #fafafa;
+}
+
+h1, h2, h3 { font-family: $font-display; }
+
+a { color: $color-vermilion; text-decoration: none; }
+
+.ink-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, $color-ink, transparent);
+  margin: 40px 0;
+}
+
+.paper-section {
+  background-color: $color-paper;
+  padding: 60px 0;
+}
+
+.chinese-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border: 3px solid $color-vermilion;
+  border-radius: 4px;
+  color: $color-vermilion;
+  font-family: $font-display;
+  font-size: 14px;
+  transform: rotate(-5deg);
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-title { font-size: 28px; margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }

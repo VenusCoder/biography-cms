@@ -1,0 +1,15 @@
+{
+  "name": "biography-cms",
+  "private": true,
+  "scripts": {
+    "dev:server": "cd server && npm run dev",
+    "dev:admin": "cd admin && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build:admin": "cd admin && npm run build",
+    "build:client": "cd client && npm run build",
+    "seed": "cd server && npm run seed"
+  },
+  "dependencies": {
+    "@playwright/mcp": "^0.0.75"
+  }
+}

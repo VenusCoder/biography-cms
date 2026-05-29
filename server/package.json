@@ -1,0 +1,23 @@
+{
+  "name": "biography-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch app.js",
+    "start": "node app.js",
+    "seed": "node seeds/init.js"
+  },
+  "dependencies": {
+    "@koa/router": "^15.5.0",
+    "bcryptjs": "^3.0.3",
+    "dayjs": "^1.11.21",
+    "jsonwebtoken": "^9.0.3",
+    "koa": "^3.2.1",
+    "koa-body": "^8.0.0",
+    "koa-cors": "^0.0.16",
+    "koa-static": "^5.0.0",
+    "mongoose": "^9.6.3",
+    "multer": "^2.1.1",
+    "uuid": "^14.0.0"
+  }
+}
