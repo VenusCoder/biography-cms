@@ -12,6 +12,21 @@
         <router-link to="/search">
           <el-icon><Search /></el-icon>
         </router-link>
+        <template v-if="auth.isLoggedIn">
+          <el-dropdown>
+            <span class="user-dropdown-trigger">
+              <el-icon><User /></el-icon>
+              {{ auth.user?.username }}
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item @click="$router.push('/favorites')">我的收藏</el-dropdown-item>
+                <el-dropdown-item divided @click="handleLogout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </template>
+        <router-link v-else to="/login">登录</router-link>
       </nav>
     </div>
   </header>
@@ -19,11 +34,23 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
+import { useAuthStore } from '../stores/auth';
+import { useRouter } from 'vue-router';
+import { User } from '@element-plus/icons-vue';
+
+const auth = useAuthStore();
+const router = useRouter();
+
 const siteName = '人物传记';
 const scrolled = ref(false);
 function onScroll() { scrolled.value = window.scrollY > 60; }
 onMounted(() => window.addEventListener('scroll', onScroll));
 onUnmounted(() => window.removeEventListener('scroll', onScroll));
+
+function handleLogout() {
+  auth.logout();
+  router.push('/');
+}
 </script>
 
 <style scoped>
@@ -42,4 +69,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 .nav-links { display: flex; gap: 32px; }
 .nav-links a { color: #ccc; font-size: 15px; }
 .nav-links a:hover { color: #C41E1A; }
+.user-dropdown-trigger {
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+}
+.user-dropdown-trigger:hover { color: #C41E1A; }
 </style>
