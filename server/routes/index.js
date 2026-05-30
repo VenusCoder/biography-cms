@@ -6,6 +6,9 @@ import system from './system.js';
 import upload from './upload.js';
 import createSubResourceRoutes from './subResource.js';
 import * as models from '../models/index.js';
+import user from './user.js';
+import comment from './comment.js';
+import favorite from './favorite.js';
 
 const router = new Router();
 
@@ -17,5 +20,9 @@ router.use(upload.routes(), upload.allowedMethods());
 
 const subResourceRouter = createSubResourceRoutes(models);
 router.use(subResourceRouter.routes(), subResourceRouter.allowedMethods());
+
+router.use(user.routes(), user.allowedMethods());
+router.use(comment.routes(), comment.allowedMethods());
+router.use(favorite.routes(), favorite.allowedMethods());
 
 export default router;
