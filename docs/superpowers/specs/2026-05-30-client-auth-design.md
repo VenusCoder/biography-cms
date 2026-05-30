@@ -112,7 +112,7 @@ Existing routes unchanged. Router guard: guest-only routes redirect to `/` if al
 - Card layout, matching admin Login style but user-facing
 - Form: username + password
 - Call `POST /api/users/login`
-- On success: store token, redirect to previous page or `/`
+- On success: store token, redirect to `/` (home page)
 - Links: "没有账号？立即注册" → `/register`
 - Link: "管理员入口" → admin app (`http://localhost:5173`)
 
@@ -122,7 +122,7 @@ Existing routes unchanged. Router guard: guest-only routes redirect to `/` if al
 - Fields: username, email (optional), password, confirm password
 - Validation: username 3-20 chars, password 6+ chars, passwords match
 - Call `POST /api/users/register`
-- On success: auto-login, redirect to `/`
+- On success: show success message, redirect to `/login` (NOT auto-login)
 - Link: "已有账号？去登录" → `/login`
 
 ### Favorites Page (`client/src/pages/Favorites.vue`)
