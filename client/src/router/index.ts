@@ -3,6 +3,9 @@ import { createRouter, createWebHistory } from 'vue-router';
 const router = createRouter({
   history: createWebHistory(),
   routes: [
+    { path: '/login', name: 'Login', component: () => import('../pages/Login.vue'), meta: { guest: true } },
+    { path: '/register', name: 'Register', component: () => import('../pages/Register.vue'), meta: { guest: true } },
+    { path: '/favorites', name: 'Favorites', component: () => import('../pages/Favorites.vue'), meta: { auth: true } },
     {
       path: '/',
       component: () => import('../layouts/ClientLayout.vue'),
@@ -17,6 +20,17 @@ const router = createRouter({
     },
   ],
   scrollBehavior() { return { top: 0 }; },
+});
+
+router.beforeEach((to, _from, next) => {
+  const token = localStorage.getItem('userAccessToken');
+  if (to.meta.auth && !token) {
+    next('/login');
+  } else if (to.meta.guest && token) {
+    next('/');
+  } else {
+    next();
+  }
 });
 
 export default router;
