@@ -13,5 +13,7 @@ export { default as Message } from './Message.js';
 export { default as Article } from './Article.js';
 export { default as Admin } from './Admin.js';
 export { default as User } from './User.js';
+export { default as Comment } from './Comment.js';
+export { default as Favorite } from './Favorite.js';
 export { default as SiteSetting } from './SiteSetting.js';
 export { default as OperationLog } from './OperationLog.js';
